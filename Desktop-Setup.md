@@ -1,5 +1,13 @@
 **Section 1 · Desktop only** · [Wiki home](https://github.com/frostdev-ops/rimeward/wiki/Home) · Next: [Make your workspace](https://github.com/frostdev-ops/rimeward/wiki/Desktop-Workspace)
 
+The **Screen lens** switch allows screen observation on this Mac. Capture starts
+when an agent reads the screen, a screen monitor or Leyline is watching, or live
+captions are on. An agent that reads the screen keeps capture for its current
+turn; standalone tool calls keep it only while they run. When the last reader
+finishes, Rimeward stops the native screen-sharing stream. Saved conversations,
+watches and an open lens card do not keep it running. Pausing also stops the
+stream; resuming starts it only if something still needs it.
+
 Use this path to run Rimeward entirely as a desktop application. You do not need a Rimeward account on a server, a domain, Docker, a reverse proxy, or an externally reachable port. The installed app bundles its backend, Node runtime, Chromium, and editor tools, and creates its local owner on first launch.
 
 ## Requirements
@@ -29,6 +37,8 @@ The local backend uses a loopback address on your computer. Keep it local; use t
 ## Connect AI when you want it
 
 Open **Account → Agent**, choose a provider, and complete the connection shown there. Rime supports the ChatGPT backend (Codex), OpenRouter, OpenAI API keys, and OpenAI-compatible endpoints.
+
+Once this desktop is connected to a server, use **Provider connections** (`/desktop/providers`) instead: it stays on this desktop whether or not the server is reachable, and shows this desktop and the connected server as separate cards, so the account a button changes is always the one named above it. It is also where you choose which connection serves model calls.
 
 A provider connection is required for new Rime responses. The editor, terminal, layout, and other non-AI tools do not require model credits. A terminal running Codex or Claude Code requires that CLI to be installed and authenticated separately; a Rime provider connection does not sign the CLI in.
 
